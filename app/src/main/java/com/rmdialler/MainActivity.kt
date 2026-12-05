@@ -1,4 +1,3 @@
-
 package com.rmdialler
 
 import android.app.Activity
@@ -38,14 +37,6 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
         }
         layout.addView(title)
-
-        val subtitle = TextView(this).apply {
-            text = "সরকার কমিউনিকেশন"
-            textSize = 18f
-            setTextColor(white)
-            gravity = Gravity.CENTER
-        }
-        layout.addView(subtitle)
     }
 
     private fun showLogin() {
@@ -60,7 +51,7 @@ class MainActivity : Activity() {
         root.addView(heading)
 
         val username = EditText(this).apply {
-            hint = "SIP Username (01XXXXXXXXX)"
+            hint = "SIP Username (09XXXXXXXXX)"
             inputType = 3
             setSingleLine(true)
             setTextColor(black)
@@ -93,14 +84,14 @@ class MainActivity : Activity() {
                 val user = username.text.toString().trim()
                 val pass = password.text.toString()
 
-                if (!user.matches(Regex("01[0-9]{9}"))) {
+                if (!user.matches(Regex("09[0-9]{9}"))) {
                     username.error = "Enter a valid 11-digit username"
                 } else if (pass.isBlank()) {
                     password.error = "Enter SIP password"
                 } else {
                     Toast.makeText(
                         this@MainActivity,
-                        "Demo only: SIP server connection is not configured yet",
+                        "Demo only: SIP connection is not configured yet",
                         Toast.LENGTH_LONG
                     ).show()
                 }
