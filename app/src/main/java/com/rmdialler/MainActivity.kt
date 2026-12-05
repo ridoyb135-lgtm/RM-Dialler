@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
 import android.view.ViewGroup
+import android.content.Intent
+import android.net.Uri
 import android.widget.*
 
 class MainActivity : Activity() {
@@ -12,8 +14,15 @@ class MainActivity : Activity() {
     private val red = Color.rgb(183, 28, 28)
     private val white = Color.WHITE
     private val black = Color.BLACK
+
     private lateinit var root: LinearLayout
     private lateinit var number: EditText
+
+    private val facebookUrl =
+        "https://www.facebook.com/RidoyBiswasRM"
+
+    private val whatsappNumber = "01320828660"
+    private val contactNumber = "01320828660"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,6 +108,12 @@ class MainActivity : Activity() {
         }
         root.addView(login, matchWidth())
 
+        val contact = Button(this).apply {
+            text = "CONTACT & SUPPORT"
+            setOnClickListener { showContact() }
+        }
+        root.addView(contact, matchWidth())
+
         setContentView(root)
     }
 
@@ -173,6 +188,12 @@ class MainActivity : Activity() {
         }
         root.addView(history, matchWidth())
 
+        val contact = Button(this).apply {
+            text = "CONTACT & SUPPORT"
+            setOnClickListener { showContact() }
+        }
+        root.addView(contact, matchWidth())
+
         val logout = Button(this).apply {
             text = "LOGOUT"
             setOnClickListener { showLogin() }
@@ -180,6 +201,71 @@ class MainActivity : Activity() {
         root.addView(logout, matchWidth())
 
         setContentView(root)
+    }
+
+    private fun showContact() {
+        root = makeLayout()
+        addTitle(root)
+
+        val heading = TextView(this).apply {
+            text = "\nCONTACT & SUPPORT"
+            textSize = 22f
+            setTextColor(white)
+            gravity = Gravity.CENTER
+        }
+        root.addView(heading)
+
+        val facebook = Button(this).apply {
+            text = "FACEBOOK"
+            setOnClickListener {
+                openLink(facebookUrl)
+            }
+        }
+        root.addView(facebook, matchWidth())
+
+        val whatsapp = Button(this).apply {
+            text = "WHATSAPP: $whatsappNumber"
+            setOnClickListener {
+                openLink(
+                    "https://wa.me/88$whatsappNumber"
+                )
+            }
+        }
+        root.addView(whatsapp, matchWidth())
+
+        val phone = Button(this).apply {
+            text = "CONTACT NUMBER: $contactNumber"
+            setOnClickListener {
+                val intent = Intent(
+                    Intent.ACTION_DIAL,
+                    Uri.parse("tel:$contactNumber")
+                )
+                startActivity(intent)
+            }
+        }
+        root.addView(phone, matchWidth())
+
+        val back = Button(this).apply {
+            text = "BACK"
+            setOnClickListener { showLogin() }
+        }
+        root.addView(back, matchWidth())
+
+        setContentView(root)
+    }
+
+    private fun openLink(url: String) {
+        try {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            )
+        } catch (e: Exception) {
+            Toast.makeText(
+                this,
+                "Unable to open link",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
     }
 
     private fun matchWidth(): LinearLayout.LayoutParams {
